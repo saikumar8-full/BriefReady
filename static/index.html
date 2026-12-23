@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>BriefReady — Clarity before commitment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">B</span><span>brief<span class="brand-light">ready</span></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <a class="nav active" href="#"><span>▦</span> Brief analyzer</a>
+    <div class="sidebar-note"><div class="spark">✦</div><strong>Clarity starts here.</strong><p>Turn scattered client messages into a scope everyone understands.</p></div>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Analysis engine online <span class="version">v0.2</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">PROJECT WORKSPACE</span><h1>Brief analyzer</h1></div><div class="top-right"><span class="live"><i></i> All systems operational</span><div class="avatar">BR</div></div></header>
+    <section class="intro"><div><div class="pill"><span>✦</span> LESS GUESSWORK. BETTER PROJECTS.</div><h2>Make every brief<br><em>crystal clear.</em></h2><p class="intro-copy">Paste a client request. We'll uncover what's clear, what's vague, and what you need to ask before work begins.</p></div><div class="intro-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-card"><span class="art-icon">✳</span><div class="art-lines"><b></b><i></i><i></i></div><div class="art-tag">CLARITY FOUND <span>↗</span></div></div><div class="float-check">✓</div><div class="float-spark">✦</div></div></section>
+    <section class="workspace">
+      <div class="section-head"><div><span class="step">01 / INPUT</span><h3>What did your client ask for?</h3><p>Start with the original message. Don't clean it up — that's our job.</p></div><button class="text-button" id="exampleBtn">↗ Try sample request</button></div>
+      <div class="input-card">
+        <label for="projectName">PROJECT NAME <span>OPTIONAL</span></label><input id="projectName" placeholder="e.g. Bloom Studio website">
+        <label for="requestText">CLIENT MESSAGE</label>
+        <textarea id="requestText" maxlength="10000" placeholder="Paste the client's email, chat message or project request here..."></textarea>
+        <div class="input-footer"><span id="charCount">0 / 10,000 characters</span><button id="analyzeBtn" class="primary-button"><span>✦</span> Analyze request <b>→</b></button></div>
+        <div id="error" class="error" role="alert"></div>
+      </div>
+      <div class="trust-line"><span>🔒</span> Your text is processed by this demo's analysis engine. Avoid entering confidential client data.</div>
+    </section>
+    <section id="results" class="results hidden">
+      <div class="results-title"><div><span class="step">02 / ANALYSIS</span><h3>Your clarity report</h3><p id="summaryText"></p></div><button id="reanalyzeBtn" class="secondary-button">↻ New analysis</button></div>
+      <div class="metric-grid">
+        <div class="metric-card"><span>BRIEF READINESS</span><div class="metric-value"><strong id="score">—</strong><small>/ 100</small></div><div class="meter"><i id="meterFill"></i></div><p id="readinessLabel">Based on available details</p></div>
+        <div class="metric-card"><span>CONFIRMED</span><div class="metric-value"><strong id="confirmedCount">0</strong></div><p>Explicit requirements found</p></div>
+        <div class="metric-card"><span>NEEDS CLARITY</span><div class="metric-value"><strong id="unclearCount">0</strong></div><p>Ambiguous statements found</p></div>
+        <div class="metric-card"><span>INFORMATION GAPS</span><div class="metric-value"><strong id="missingCount">0</strong></div><p>Questions to resolve</p></div>
+      </div>
+      <div class="analysis-grid">
+        <div class="panel"><div class="panel-head"><div><span class="panel-icon green">✓</span><div><h4>Confirmed requirements</h4><p>Explicitly mentioned by the client</p></div></div><span class="count green-text" id="confirmedBadge">0</span></div><div id="confirmedList" class="item-list"></div></div>
+        <div class="panel"><div class="panel-head"><div><span class="panel-icon amber">!</span><div><h4>Needs clarification</h4><p>Words that could mean different things</p></div></div><span class="count amber-text" id="unclearBadge">0</span></div><div id="unclearList" class="item-list"></div></div>
+      </div>
+      <div class="panel questions-panel"><div class="panel-head"><div><span class="panel-icon purple">?</span><div><h4>Questions to ask your client</h4><p>Resolve these before committing to scope, cost or delivery.</p></div></div><button class="mini-button" id="copyQuestions">Copy questions</button></div><div id="questionsList" class="question-list"></div></div>
+      <div class="panel deliverables-panel"><div class="panel-head"><div><span class="panel-icon blue">☷</span><div><h4>Suggested deliverables</h4><p>A starting checklist — confirm it with your client.</p></div></div></div><div id="deliverablesList" class="check-list"></div></div>
+      <div class="brief-panel"><div class="brief-heading"><div><span class="step">03 / YOUR OUTPUT</span><h3>Project brief</h3><p>Review and edit this draft before sharing it.</p></div><div class="brief-actions"><button id="copyBrief" class="secondary-button">▣ Copy brief</button><button id="printBrief" class="primary-button">↓ Export PDF</button></div></div>
+        <div class="editable" id="briefOutput" contenteditable="true" spellcheck="true"></div>
+        <div class="edit-hint">✎ This brief is editable. Export PDF opens your browser's print dialog — choose “Save as PDF”.</div>
+      </div>
+      <div class="disclaimer">BriefReady uses transparent, rule-based extraction in this prototype. It highlights evidence found in the message; it does not claim to understand unstated client intent. Always validate the final scope with the client.</div>
+    </section>
+    <footer>BRIEFREADY <span>·</span> CLARITY BEFORE COMMITMENT <span class="footer-right">Built for better project kickoffs.</span></footer>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body></html>
